@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Регистрация</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 1.5rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .card h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 0.25rem;
+    }
+
+    .card p.subtitle {
+      color: #6b7280;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 0.4rem;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    }
+
+    .field input:invalid:not(:placeholder-shown) {
+      border-color: #ef4444;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin: 1.5rem 0;
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+
+    .checkbox input {
+      margin-top: 0.15rem;
+      accent-color: #667eea;
+    }
+
+    .checkbox a {
+      color: #667eea;
+      text-decoration: none;
+    }
+
+    .checkbox a:hover { text-decoration: underline; }
+
+    .btn {
+      width: 100%;
+      padding: 0.875rem;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+
+    .footer a {
+      color: #667eea;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Создать аккаунт</h1>
+    <p class="subtitle">Заполните форму, чтобы зарегистрироваться</p>
+
+    <form action="/register" method="POST" novalidate>
+      <div class="field">
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" placeholder="Иван" required minlength="2" />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="ivan@example.com" required />
+      </div>
+
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" placeholder="Минимум 8 символов" required minlength="8" />
+      </div>
+
+      <div class="field">
+        <label for="confirm">Подтвердите пароль</label>
+        <input type="password" id="confirm" name="confirm" placeholder="Повторите пароль" required />
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" name="terms" required />
+        <span>Я согласен с <a href="#">условиями использования</a> и <a href="#">политикой конфиденциальности</a></span>
+      </label>
+
+      <button type="submit" class="btn">Зарегистрироваться</button>
+    </form>
+
+    <p class="footer">
+      Уже есть аккаунт? <a href="/login">Войти</a>
+    </p>
+  </div>
+
+  <script>
+    const form = document.querySelector('form');
+    const password = document.getElementById('password');
+    const confirm = document.getElementById('confirm');
+
+    confirm.addEventListener('input', () => {
+      confirm.setCustomValidity(
+        password.value !== confirm.value ? 'Пароли не совпадают' : ''
+      );
+    });
+
+    form.addEventListener('submit', (e) => {
+      if (password.value !== confirm.value) {
+        e.preventDefault();
+        confirm.setCustomValidity('Пароли не совпадают');
+        confirm.reportValidity();
+      }
+    });
+  </script>
+</body>
+</html>
